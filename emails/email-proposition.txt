@@ -1,0 +1,25 @@
+=== EMAIL PROPOSITION ===
+
+Objet: {nom_entreprise} - Votre projet web
+
+Bonjour {prenom},
+
+Merci pour votre intérêt ! C'est avec plaisir que je vous accompagne.
+
+Voici notre proposition pour {nom_entreprise} :
+
+{Services proposés}
+
+Prix : {prix}
+Délai : {delai}
+
+OFFRE SPÉCIALE :
+✓ 1 mois gratuit si premier paiement ≥ $10
+✓ Satisfait ou remboursé (30 jours)
+✓ Support inclus
+
+Pour valider, il suffit de reply à ce mail.
+
+Cordialement,
+{Nom_agent}
+POWER ON.AI

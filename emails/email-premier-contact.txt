@@ -1,0 +1,22 @@
+=== EMAIL PREMIER CONTACT ===
+
+Objet: {nom_entreprise} - Proposition de collaboration
+
+Bonjour {prenom},
+
+J'ai découvert votre entreprise {nom_entreprise} lors de mes recherches et je suis très intrigué par le travail que vous réalisez dans le secteur {secteur}.
+
+Votre approche sur {point_specifique} m'a particulièrement impressionné.
+
+Chez POWER ON.AI, nous aidons les entreprises comme la vôtre à :
+✓ Augmenter leur visibilité en ligne
+✓ Automatiser leurs processus métier
+✓ Générer plus de clients
+
+Je souhaiterais prendre 15 minutes de votre temps pour discuter de vos objectifs et voir comment nous pourrions vous aider.
+
+Proposez-vous un créneau cette semaine ?
+
+Cordialement,
+{Nom_agent}
+Équipe POWER ON.AI

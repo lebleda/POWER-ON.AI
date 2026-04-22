@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POWER ON.AI - Entreprise d'IA et Automatisation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00D4FF;
+            --secondary: #7B2EFF;
+            --accent: #FF6B00;
+            --accent2: #FF0066;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #e0e0ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        .logo-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 10px;
+            color: white;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 30px var(--primary);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 30px var(--primary); }
+            50% { box-shadow: 0 0 50px var(--primary), 0 0 80px var(--secondary); }
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            padding: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            padding: 10px 20px;
+            border: 1px solid var(--primary);
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, var(--darker) 0%, var(--dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, var(--primary) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, var(--secondary) 0%, transparent 50%);
+            opacity: 0.3;
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 72px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            z-index: 1;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px var(--primary)); }
+            to { filter: drop-shadow(0 0 40px var(--secondary)); }
+        }
+        
+        .hero p {
+            font-size: 24px;
+            color: var(--light);
+            opacity: 0.8;
+            margin-top: 20px;
+            z-index: 1;
+        }
+        
+        .office-section {
+            min-height: 100vh;
+            padding: 100px 20px;
+            background: var(--dark);
+        }
+        
+        .office-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+        }
+        
+        .office-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .desk {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(123,46,255,0.1));
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .desk::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .agent-3d {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .agent-body {
+            width: 80px;
+            height: 100px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 40px 40px 20px 20px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .agent-head {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(180deg, #ffffff, #cccccc);
+            border-radius: 50%;
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .agent-eye {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        
+        .agent-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: statusPulse 1s infinite;
+        }
+        
+        @keyframes statusPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .agent-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            text-align: center;
+            color: var(--primary);
+        }
+        
+        .agent-task {
+            font-size: 14px;
+            text-align: center;
+            color: var(--light);
+            opacity: 0.7;
+            margin-top: 10px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 3px;
+            animation: progress 2s ease-in-out infinite;
+        }
+        
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        .services {
+            padding: 100px 20px;
+            background: var(--darker);
+        }
+        
+        .services h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            background: rgba(0,212,255,0.05);
+            border: 1px solid var(--primary);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(0,212,255,0.3);
+        }
+        
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .contact {
+            padding: 100px 20px;
+            background: var(--dark);
+            text-align: center;
+        }
+        
+        .contact input, .contact textarea {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+        }
+        
+        .contact button {
+            padding: 15px 40px;
+            margin-top: 20px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .contact button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px var(--primary);
+        }
+        
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: var(--darker);
+            border-top: 1px solid var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            nav { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <div class="logo">
+            <img src="../logo.svg" alt="POWER ON.AI" style="width:60px;height:60px;border-radius:50%;">
+        </div>
+    </div>
+    
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#bureau">Bureau</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    
+    <section class="hero" id="accueil">
+        <h1>POWER ON.AI</h1>
+        <p>Entreprise d'Intelligence Artificielle et Automatisation</p>
+    </section>
+    
+    <section class="office-section" id="bureau">
+        <h2>Notre Bureau</h2>
+        <div class="office-grid">
+            <div class="desk">
+                <div class="agent-3d">
+                    <div class="agent-body">
+                        <div class="agent-head">
+                            <div class="agent-eye"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-name">Agent Recherche</div>
+                <div class="agent-task">Recherche d'entreprises</div>
+                <div class="agent-status">
+                    <div class="status-dot"></div>
+                    <span>Actif</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="desk">
+                <div class="agent-3d">
+                    <div class="agent-body" style="background: linear-gradient(180deg, var(--secondary), var(--accent2));">
+                        <div class="agent-head">
+                            <div class="agent-eye" style="background: var(--secondary);"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-name">Agent Commercial</div>
+                <div class="agent-task">Communication & Closing</div>
+                <div class="agent-status">
+                    <div class="status-dot"></div>
+                    <span>Actif</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="desk">
+                <div class="agent-3d">
+                    <div class="agent-body" style="background: linear-gradient(180deg, var(--accent), var(--accent2));">
+                        <div class="agent-head">
+                            <div class="agent-eye" style="background: var(--accent);"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-name">Agent Analyse</div>
+                <div class="agent-task">Recherche client</div>
+                <div class="agent-status">
+                    <div class="status-dot"></div>
+                    <span>En attente</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 30%;"></div>
+                </div>
+            </div>
+            
+            <div class="desk">
+                <div class="agent-3d">
+                    <div class="agent-body" style="background: linear-gradient(180deg, #00ff00, var(--primary));">
+                        <div class="agent-head">
+                            <div class="agent-eye" style="background: #00ff00;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-name">Agent Création</div>
+                <div class="agent-task">Développement Web</div>
+                <div class="agent-status">
+                    <div class="status-dot"></div>
+                    <span>En attente</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 10%;"></div>
+                </div>
+            </div>
+            
+            <div class="desk">
+                <div class="agent-3d">
+                    <div class="agent-body" style="background: linear-gradient(180deg, #ff00ff, var(--secondary));">
+                        <div class="agent-head">
+                            <div class="agent-eye" style="background: #ff00ff;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-name">Agent Suivi</div>
+                <div class="agent-task">Gestion projets</div>
+                <div class="agent-status">
+                    <div class="status-dot"></div>
+                    <span>Actif</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="desk">
+                <div class="agent-3d">
+                    <div class="agent-body" style="background: linear-gradient(180deg, #ffff00, var(--accent));">
+                        <div class="agent-head">
+                            <div class="agent-eye" style="background: #ffff00;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-name">Agent Patron</div>
+                <div class="agent-task">Supervision</div>
+                <div class="agent-status">
+                    <div class="status-dot"></div>
+                    <span>En ligne</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="services" id="services">
+        <h2>Nos Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Sites Web</h3>
+                <p>Création de sites vitrines, e-commerce et applications web sur mesure</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Applications</h3>
+                <p>Développement d'applications mobiles iOS et Android</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🤖</div>
+                <h3>IA & Automatisation</h3>
+                <p>Intégration d'IA et automatisation de processus métier</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📧</div>
+                <h3>Marketing IA</h3>
+                <p>Campagnes email automation et acquisition client</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="contact" id="contact">
+        <h2>Contactez-Nous</h2>
+        <form action="mailto:contact@poweronai02@gmail.com" method="post" enctype="text/plain">
+            <input type="text" name="nom" placeholder="Votre nom" required>
+            <input type="email" name="email" placeholder="Votre email" required>
+            <input type="text" name="entreprise" placeholder="Nom de votre entreprise">
+            <textarea name="message" placeholder="Décrivez votre projet..." rows="5" required></textarea>
+            <button type="submit">Envoyer</button>
+        </form>
+        <div style="margin-top:30px;color:var(--light);opacity:0.7">
+            <p>📧 contact@poweronai02@gmail.com</p>
+            <p>📱 WhatsApp: +228 00 00 00 00</p>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2026 POWER ON.AI - Tous droits réservés</p>
+        <p style="margin-top:10px;color:var(--primary)">contact@poweronai02@gmail.com</p>
+    </footer>
+    
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        const agents = document.querySelectorAll('.desk');
+        agents.forEach((desk, index) => {
+            desk.style.animationDelay = `${index * 0.2}s`;
+        });
+    </script>
+</body>
+</html>

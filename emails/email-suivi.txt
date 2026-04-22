@@ -1,0 +1,15 @@
+=== EMAIL SUIVI (3 jours après) ===
+
+Objet: {nom_entreprise} - Suite à notre message
+
+Bonjour {prenom},
+
+Je me permets de revenir vers vous suite à mon dernier email.
+
+Avez-vous eu l'occasion de réfléchir à une éventuelle collaboration ?
+
+Je reste disponible pour-answer à vos questions.
+
+Cordialement,
+{Nom_agent}
+POWER ON.AI

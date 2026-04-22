@@ -1,0 +1,9 @@
+# Donnees Prospects - POWER ON.AI
+
+Ce dossier contient les donneesgenerated par les agents.
+
+## Fichiers
+
+- prospects.csv - Entreprises trouvees
+- prospects-interesses.csv - Prospects interesses
+- logs/ - Journal d'activite
