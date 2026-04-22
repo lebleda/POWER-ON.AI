@@ -8,6 +8,8 @@ import datetime
 import os
 from pathlib import Path
 
+from config import init_dirs
+
 AGENTS = {
     "recherche": "agent-recherche.py",
     "commercial": "agent-commercial.py",
@@ -17,11 +19,11 @@ AGENTS = {
 }
 
 SCHEDULE = {
-    7: "recherche",    # 7h00 - Agent Recherche
-    10: "commercial",  # 10h00 - Agent Commercial
-    14: "analyse",     # 14h00 - Agent Analyse
-    15: "creation",    # 15h00 - Agent Creation
-    17: "suivi"        # 17h00 - Agent Suivi
+    7: "recherche",
+    10: "commercial",
+    14: "analyse",
+    15: "creation",
+    17: "suivi"
 }
 
 LOG_FILE = Path("logs/activity.log")
@@ -41,8 +43,11 @@ def run_agent(nom_agent):
     
     if script_path.exists():
         print(f"Lancement {nom_agent}...")
-        os.system(f"python {script_path}")
-        log_action(nom_agent, "Termine")
+        result = os.system(f"python {script_path}")
+        if result == 0:
+            log_action(nom_agent, "Termine")
+        else:
+            log_action(nom_agent, f"Erreur (code {result})")
     else:
         log_action(nom_agent, f"Script non trouve: {script}")
 
@@ -50,17 +55,18 @@ def is_jour_ouvrable():
     return datetime.datetime.now().weekday() < 6
 
 def run_daily():
+    init_dirs()
     if not is_jour_ouvrable():
         print("Jour ferie - Pas d'activite")
         return
     
     for heure, agent in SCHEDULE.items():
         run_agent(agent)
-        time.sleep(1)
 
 def run_continu(check_interval=3600):
+    init_dirs()
     print("=" * 50)
-    print("POWER ON.AI -Scheduler demarre")
+    print("POWER ON.AI - Scheduler demarre")
     print("=" * 50)
     
     while True:
@@ -72,7 +78,7 @@ def run_continu(check_interval=3600):
                 if heure in SCHEDULE:
                     run_agent(SCHEDULE[heure])
             
-            print(f"[{maintenant}] En attente... Prochain check dans {check_interval}s")
+            print(f"[{maintenant}] En attente...")
             time.sleep(check_interval)
             
         except KeyboardInterrupt:

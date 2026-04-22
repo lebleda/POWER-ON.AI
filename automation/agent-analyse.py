@@ -1,21 +1,19 @@
 """
 Agent Analyse - POWER ON.AI
-Recherche approfondie sur client interessé
-Cree prompt_client.docx
+Recherche approfondie sur client interesse
+Cree prompt_client.md
 """
 
 import csv
 import datetime
 from pathlib import Path
 
-PROSPECTS_INTERESSES = Path("data/prospects-interesses.csv")
-PROMPTS_DIR = Path("prompts")
-DATE_FICHIER = Path("data/prospects.csv")
+from config import PROSPECTS_INTERESSES_FILE, PROSPECTS_FILE, PROMPTS_DIR
 
 def get_prospects_interesses():
     prospects = []
-    if Path("data/prospects-interesses.csv").exists():
-        with open(PROSPECTS_INTERESSES, 'r', encoding='utf-8') as f:
+    if PROSPECTS_INTERESSES_FILE.exists():
+        with open(PROSPECTS_INTERESSES_FILE, 'r', encoding='utf-8') as f:
             reader = csv.DictReader(f)
             for row in reader:
                 if row.get('Statut', '').strip() == 'interesse':
@@ -40,7 +38,7 @@ def generer_prompt_client(nom_entreprise, besoins, contraintes):
 ## Contraintes
 {contraintes}
 
-## Fonctionnalités Requises
+## Fonctionnalites Requises
 1. [Fonctionnalite 1]
 2. [Fonctionnalite 2]
 3. [Fonctionnalite 3]
@@ -50,8 +48,8 @@ def generer_prompt_client(nom_entreprise, besoins, contraintes):
 - Couleurs: [A definir selon entreprise]
 - Responsive: Oui
 
-## Objectives
-- Augmenter la visibilidad en ligne
+## Objectifs
+- Augmenter la visibilite en ligne
 - Automatiser les processus
 - Generer des leads/clients
 
@@ -72,6 +70,21 @@ POWER ON.AI - Generation automatique
     
     return filepath
 
+def update_statut(nom_entreprise, nouveau_statut):
+    if PROSPECTS_FILE.exists():
+        lignes = []
+        with open(PROSPECTS_FILE, 'r', encoding='utf-8') as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                if row.get('Entreprise', '') == nom_entreprise:
+                    row['Statut'] = nouveau_statut
+                lignes.append(row)
+        
+        with open(PROSPECTS_FILE, 'w', newline='', encoding='utf-8') as f:
+            writer = csv.DictWriter(f, fieldnames=lignes[0].keys())
+            writer.writeheader()
+            writer.writerows(lignes)
+
 def run_analyse():
     print(f"[{datetime.datetime.now()}] Agent Analyse demarre")
     
@@ -88,25 +101,9 @@ def run_analyse():
         filepath = generer_prompt_client(nom, besoins, "Budget: flexible")
         print(f"  ✓ Prompt cree: {filepath.name}")
         
-        # Marquer comme analyse
         update_statut(nom, "analyse")
     
     print(f"[{datetime.datetime.now()}] Agent Analyse termine")
-
-def update_statut(nom_entreprise, nouveau_statut):
-    if DATE_FICHIER.exists():
-        lignes = []
-        with open(DATE_FICHIER, 'r', encoding='utf-8') as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                if row.get('Entreprise', '') == nom_entreprise:
-                    row['Statut'] = nouveau_statut
-                lignes.append(row)
-        
-        with open(DATE_FICHIER, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.DictWriter(f, fieldnames=lignes[0].keys())
-            writer.writeheader()
-            writer.writerows(lignes)
 
 if __name__ == "__main__":
     run_analyse()
