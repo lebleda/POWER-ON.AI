@@ -1,2 +1,8 @@
 python-dotenv
 requests
+python-docx
+google-api-python-client
+google-auth
+google-auth-oauthlib
+stripe
+schedule

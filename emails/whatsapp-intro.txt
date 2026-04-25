@@ -1,0 +1,21 @@
+=== EMAIL WHATSAPP ===
+
+Objet: {nom_entreprise} - Prochaine étape
+
+Bonjour {prenom},
+
+Merci pour votre intérêt!
+
+Pour avancer rapidement, ajoutez-moi sur WhatsApp: {votre_whatsapp}
+
+Je pourrai ainsi:
+1. Comprendre vos besoins exactement
+2. Vous envoyer des propositions concrètes
+3. Commencer le site sous 48h
+
+À tout de suite!
+
+{votre_nom}
+POWER ON.AI
+
+===

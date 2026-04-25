@@ -2,20 +2,27 @@
 Scheduler - POWER ON.AI
 Lance les agents automatiquement chaque jour
 """
-
-import time
 import datetime
+import logging
 import os
+import time
 from pathlib import Path
 
-from config import init_dirs
+from automation.config import init_dirs
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s"
+)
+logger = logging.getLogger(__name__)
 
 AGENTS = {
     "recherche": "agent-recherche.py",
     "commercial": "agent-commercial.py",
     "analyse": "agent-analyse.py",
     "creation": "agent-creation.py",
-    "suivi": "agent-suivi.py"
+    "suivi": "agent-suivi.py",
+    "patron": "agent-patron.py"
 }
 
 SCHEDULE = {
@@ -23,7 +30,8 @@ SCHEDULE = {
     10: "commercial",
     14: "analyse",
     15: "creation",
-    17: "suivi"
+    17: "suivi",
+    18: "patron"
 }
 
 LOG_FILE = Path("logs/activity.log")
@@ -42,7 +50,7 @@ def run_agent(nom_agent):
     script_path = Path(__file__).parent / script
     
     if script_path.exists():
-        print(f"Lancement {nom_agent}...")
+        logger.info(f"Lancement {nom_agent}...")
         result = os.system(f"python {script_path}")
         if result == 0:
             log_action(nom_agent, "Termine")
@@ -57,32 +65,32 @@ def is_jour_ouvrable():
 def run_daily():
     init_dirs()
     if not is_jour_ouvrable():
-        print("Jour ferie - Pas d'activite")
+        logger.info("Jour ferie - Pas d'activite")
         return
-    
+
     for heure, agent in SCHEDULE.items():
         run_agent(agent)
 
 def run_continu(check_interval=3600):
     init_dirs()
-    print("=" * 50)
-    print("POWER ON.AI - Scheduler demarre")
-    print("=" * 50)
-    
+    logger.info("=" * 50)
+    logger.info("POWER ON.AI - Scheduler demarre")
+    logger.info("=" * 50)
+
     while True:
         try:
             maintenant = datetime.datetime.now()
             heure = maintenant.hour
-            
+
             if 7 <= heure <= 18 and is_jour_ouvrable():
                 if heure in SCHEDULE:
                     run_agent(SCHEDULE[heure])
-            
-            print(f"[{maintenant}] En attente...")
+
+            logger.info(f"[{maintenant}] En attente...")
             time.sleep(check_interval)
-            
+
         except KeyboardInterrupt:
-            print("\nArret du scheduler")
+            logger.info("Arret du scheduler")
             break
         except Exception as e:
             log_action("scheduler", f"Erreur: {e}")

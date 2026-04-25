@@ -1,0 +1,23 @@
+=== EMAIL RELANCE J+3 ===
+
+Objet: Re: {nom_entreprise} - Progression de votre projet web
+
+Bonjour {prenom},
+
+Je reviens vers vous concernant ma proposition pour {nom_entreprise}.
+
+Avez-vous eu l'occasion de réfléchir à créer un site web professionnel?
+
+{avantage_pertinent}:
+- {avantage_1}
+- {avantage_2}
+- {avantage_3}
+
+Je reste disponible pour un appel rapide de 10 minutes pour discuter de vos besoins.
+
+Voici un lien vers un site que j'ai récemment créé pour un restaurant à {ville}: {lien_site_client}
+
+Cordialement,
+{votre_nom}
+
+===

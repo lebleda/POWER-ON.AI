@@ -1,0 +1,40 @@
+# POWER ON.AI - Configuration Centralisee
+
+app:
+  name: "POWER ON.AI"
+  version: "0.1.0"
+  debug: false
+
+email:
+  user: "poweronai02@gmail.com"
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+
+slack:
+  webhook_url: ""
+  token: ""
+
+vercel:
+  token: ""
+  project_id: ""
+
+paths:
+  data_dir: "data"
+  prospects_file: "prospects.csv"
+  prospects_interesses_file: "prospects-interesses.csv"
+  prompts_dir: "prompts"
+  projects_dir: "projects"
+  log_dir: "logs"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] %(message)s"
+
+agents:
+  commercial:
+    max_prospects_per_run: 10
+    email_template: "default"
+  recherche:
+    max_results: 20
+  admin:
+    check_interval: 300

@@ -1,109 +1,145 @@
 """
 Agent Analyse - POWER ON.AI
-Recherche approfondie sur client interesse
-Cree prompt_client.md
+Recherche approfondie sur les prospects interessés
+Cree un prompt detaille pour le developpement
 """
-
 import csv
 import datetime
+import logging
+import os
 from pathlib import Path
 
-from config import PROSPECTS_INTERESSES_FILE, PROSPECTS_FILE, PROMPTS_DIR
+try:
+    from docx import Document
+except ImportError:
+    logger.warning("python-docx non installe - installation en cours...")
+    os.system("pip install python-docx")
+    from docx import Document
 
-def get_prospects_interesses():
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s"
+)
+logger = logging.getLogger(__name__)
+
+from config import PROSPECTS_INTERESSES_FILE, PROMPTS_DIR, init_dirs
+
+
+def get_prospects_a analyser():
     prospects = []
     if PROSPECTS_INTERESSES_FILE.exists():
         with open(PROSPECTS_INTERESSES_FILE, 'r', encoding='utf-8') as f:
             reader = csv.DictReader(f)
             for row in reader:
-                if row.get('Statut', '').strip() == 'interesse':
+                if row.get('Statut', '').strip() != 'analyse':
                     prospects.append(row)
     return prospects
 
-def generer_prompt_client(nom_entreprise, besoins, contraintes):
-    date = datetime.datetime.now().strftime("%Y-%m-%d")
-    nom_fichier = f"prompt_{nom_entreprise.replace(' ', '_')}_{date}.md"
+
+def analyser_prospect(prospect):
+    entreprise = prospect.get('Entreprise', 'Entreprise')
+    email = prospect.get('Email', '')
+    telephone = prospect.get('Telephone', '')
+    exigences = prospect.get('Exigences', '')
+
+    logger.info(f"Analyse de: {entreprise}")
+
+    prompt_data = {
+        'entreprise': entreprise,
+        'secteur': 'Services' ,
+        'localisation': prospect.get('Adresse', 'Togo'),
+        'exigences': exigences or 'Site webvitrine',
+        'budget': 'Non defini',
+        'timeline': '7 jours',
+        'fonctionnalites': [
+            'Page d\'accueil',
+            'Page a propos',
+            'Page services',
+            'Formulaire de contact',
+            'Design responsive'
+        ],
+        'style': 'Moderne et professionnel',
+        'couleurs': 'Bleu et blanc',
+        'objectifs': [
+            'Augmenter la visibilite en ligne',
+            'Generer des leads',
+            'Presenterger les services'
+        ]
+    }
+
+    return prompt_data
+
+
+def creer_prompt_client(prompt_data):
+    entreprise = prompt_data['entreprise']
+    prompt_file = PROMPTS_DIR / f"prompt_{entreprise.lower().replace(' ', '_')}.docx"
     
-    prompt_content = f"""# Prompt Client - POWER ON.AI
-
-## Informations Entreprise
-- Nom: {nom_entreprise}
-- Secteur: [A definir]
-- Localisation: [A definir]
-- Date: {date}
-
-## Besoins Identifies
-{besoins}
-
-## Contraintes
-{contraintes}
-
-## Fonctionnalites Requises
-1. [Fonctionnalite 1]
-2. [Fonctionnalite 2]
-3. [Fonctionnalite 3]
-
-## Design
-- Style: Moderne, professionnel
-- Couleurs: [A definir selon entreprise]
-- Responsive: Oui
-
-## Objectifs
-- Augmenter la visibilite en ligne
-- Automatiser les processus
-- Generer des leads/clients
-
-## Livrable Attendu
-- Site web / SaaS / Application
-- Code source sur GitHub
-- Site deploye sur Vercel
-
----
-POWER ON.AI - Generation automatique
-"""
-
-    PROMPTS_DIR.mkdir(parents=True, exist_ok=True)
-    filepath = PROMPTS_DIR / nom_fichier
+    doc = Document()
+    doc.add_heading(f'Prompt Client - {entreprise}', 0)
     
-    with open(filepath, 'w', encoding='utf-8') as f:
-        f.write(prompt_content)
+    doc.add_heading('Entreprise', level=1)
+    doc.add_paragraph(f"- Nom: {prompt_data['entreprise']}")
+    doc.add_paragraph(f"- Secteur: {prompt_data['secteur']}")
+    doc.add_paragraph(f"- Localisation: {prompt_data['localisation']}")
     
-    return filepath
+    doc.add_heading('Besoins', level=1)
+    for exigence in prompt_data['exigences'].split(','):
+        doc.add_paragraph(f"- {exigence.strip()}")
+    
+    doc.add_heading('Contraintes', level=1)
+    doc.add_paragraph(f"- Budget: {prompt_data['budget']}")
+    doc.add_paragraph(f"- Timeline: {prompt_data['timeline']}")
+    
+    doc.add_heading('Fonctionnalites Requises', level=1)
+    for i, func in enumerate(prompt_data['fonctionnalites'], 1):
+        doc.add_paragraph(f"{i}. {func}")
+    
+    doc.add_heading('Design', level=1)
+    doc.add_paragraph(f"- Style prefere: {prompt_data['style']}")
+    doc.add_paragraph(f"- Couleurs: {prompt_data['couleurs']}")
+    
+    doc.add_heading('Objectifs', level=1)
+    for obj in prompt_data['objectifs']:
+        doc.add_paragraph(f"- {obj}")
+    
+    doc.save(prompt_file)
+    return prompt_file
 
-def update_statut(nom_entreprise, nouveau_statut):
-    if PROSPECTS_FILE.exists():
-        lignes = []
-        with open(PROSPECTS_FILE, 'r', encoding='utf-8') as f:
+
+def mettre_a_jour_statut(entreprise, nouveau_statut):
+    lignes = []
+    if PROSPECTS_INTERESSES_FILE.exists():
+        with open(PROSPECTS_INTERESSES_FILE, 'r', encoding='utf-8') as f:
             reader = csv.DictReader(f)
             for row in reader:
-                if row.get('Entreprise', '') == nom_entreprise:
+                if row.get('Entreprise', '').strip() == entreprise:
                     row['Statut'] = nouveau_statut
                 lignes.append(row)
         
-        with open(PROSPECTS_FILE, 'w', newline='', encoding='utf-8') as f:
+        with open(PROSPECTS_INTERESSES_FILE, 'w', newline='', encoding='utf-8') as f:
             writer = csv.DictWriter(f, fieldnames=lignes[0].keys())
             writer.writeheader()
             writer.writerows(lignes)
 
-def run_analyse():
-    print(f"[{datetime.datetime.now()}] Agent Analyse demarre")
-    
-    prospects = get_prospects_interesses()
-    
-    if not prospects:
-        print("  Aucun prospect interesse - en attente")
-        return
-    
+
+def run_analyse() -> None:
+    init_dirs()
+    logger.info("Agent Analyse demarre")
+
+    prospects = get_prospects_a analyser()
+    logger.info(f"{len(prospects)} prospects a analyser")
+
     for prospect in prospects:
-        nom = prospect.get('Entreprise', 'Client')
-        besoins = prospect.get('Exigences', 'Site web standard')
-        
-        filepath = generer_prompt_client(nom, besoins, "Budget: flexible")
-        print(f"  ✓ Prompt cree: {filepath.name}")
-        
-        update_statut(nom, "analyse")
-    
-    print(f"[{datetime.datetime.now()}] Agent Analyse termine")
+        entreprise = prospect.get('Entreprise', '')
+
+        prompt_data = analyser_prospect(prospect)
+        prompt_file = creer_prompt_client(prompt_data)
+
+        mettre_a_jour_statut(entreprise, 'analyse')
+        logger.info(f"Prompt cree: {prompt_file.name}")
+
+    logger.info("Agent Analyse termine")
+
 
 if __name__ == "__main__":
     run_analyse()

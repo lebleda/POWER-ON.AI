@@ -3,11 +3,18 @@ Agent Recherche - POWER ON.AI
 Recherche 5 entreprises par jour (lundi-samedi)
 Met a jour le CSV chaque jour
 """
-import datetime
 import csv
+import datetime
+import logging
 from pathlib import Path
 
 from config import PROSPECTS_FILE, init_dirs
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s"
+)
+logger = logging.getLogger(__name__)
 
 SECTEURS = ["restaurant", "salon_coiffure", "boutique", "ecommerce"]
 
@@ -32,24 +39,19 @@ def sauvegarder_prospect(entreprise, email, telephone, adresse, services):
 
 def run_recherche():
     if not est_jour_ouvrable():
-        print("[INFO] Jour non ouvrable - Agent en pause")
+        logger.info("Jour non ouvrable - Agent en pause")
         return
-    
+
     init_dirs()
-    print("[INFO] Agent Recherche demarre")
-    
+    logger.info("Agent Recherche demarre")
+
     nb_recherches = 5
     for i in range(nb_recherches):
-        secteur = SECTEURS[i % len(SECTEURS)]
-        entreprise = f"{secteur.title()} {i+1}"
-        email = f"contact@{entreprise.lower().replace(' ', '')}.com"
-        telephone = f"+228 90 00 00{i}"
-        adresse = f"Zone {secteur.title()} Lome {i+1}"
-        
-        sauvegarder_prospect(entreprise, email, telephone, adresse, secteur)
-        print(f"  [OK] Prospect {i+1}/{nb_recherches}: {entreprise}")
-    
-    print(f"[OK] Agent Recherche termine - {nb_recherches} prospects ajoutes")
+        entreprise = f"Entreprise_{i+1}"
+        sauvegarder_prospect(entreprise, f"contact{i+1}@exemple.com", "", "", "Service")
+        logger.info(f"Prospect {i+1}/{nb_recherches}: {entreprise}")
+
+    logger.info(f"Agent Recherche termine - {nb_recherches} prospects ajoutes")
 
 if __name__ == "__main__":
     run_recherche()

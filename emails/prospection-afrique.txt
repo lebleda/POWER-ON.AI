@@ -1,0 +1,32 @@
+=== EMAIL PROSPECTION AFRICAINE ===
+
+Objet: {nom_entreprise} - Un site web professionnel pour {ville}
+
+Bonjour {prenom},
+
+Je m'appelle {votre_nom} et je travaille avec {nom_entreprise}.
+
+J'ai constaté que {entreprise} est présente sur {Google Maps/Facebook} mais je n'ai pas trouvé de site web professionnel pour votre établissement.
+
+C'est pourquoi je vous contacte aujourd'hui.
+
+Je suis consultant web chez POWER ON.AI et je propose aux entreprises {pays} des sites web professionnels à partir de {prix}.
+
+Votre site inclura:
+✓ Design moderne et responsive (mobile + desktop)
+✓ Intégration WhatsApp pour commander
+✓ Page Facebook + Instagram liée
+✓ Formulaire de contact
+✓ Hébergement gratuit 1 an
+
+Offre spéciale lancement: {prix_reduit} au lieu de {prix_normal} pour les {10} premières entreprises.
+
+Cliquez ici pour voir un exemple -> {lien_exemple}
+
+Êtes-vous intéressé(e) par un site web pour {nom_entreprise}?
+
+Cordialement,
+{votre_nom}
+POWER ON.AI
+
+===

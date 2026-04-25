@@ -1,0 +1,27 @@
+=== EMAIL RELANCE J+7 ===
+
+Objet: Dernière chance - Offre {nom_entreprise}
+
+Bonjour {prenom},
+
+Je me permets de revenir vers vous une dernière fois.
+
+Mon offre pour {nom_entreprise} expire dans {délai}.
+
+Pour {prix}, vous recevrez:
+✓ Site web complet
+✓ Design moderne
+✓ Mobile + Desktop
+✓ WhatsApp intégré
+✓ SEO local
+✓ 1 an d'hébergement gratuit
+
+Après cela, le prix repasse à {prix_normal}.
+
+Cliquez ici pour démarrer: {lien_whatsapp}
+
+À très vite,
+{votre_nom}
+POWER ON.AI
+
+===
